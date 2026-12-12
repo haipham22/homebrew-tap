@@ -1,10 +1,10 @@
 cask "neovim" do
   arch arm: "-arm64", intel: "-x86_64"
 
-  version "0.12.6"
-  sha256 arm:          "1dbd148222b051ba6c307c4d17a318ed083df018a4f6a5a0ce46955ffc9ab87b",
-         intel:        "481424f1dbc85f637d57e47d27d042aa9c883e5a4fe9ee64fc4ee9573b221998",
-         x86_64_linux: "474430d53e6264f6d6dd18db42d6dc9df3a1b56ca9e88a325bbf860e1a811d87"
+  version "0.13.0"
+  sha256 arm:          "e7370c530d093f0e3091fb49a0251f541bfa2dcadc09f39acc78521e0f011c47",
+         intel:        "3762e9267659514fd361f3bed754be47ac28b416c4fa83098c88ff2a286eee79",
+         x86_64_linux: "c5729f72f4e1928b5a986237f6b9e0751471724734389c3d6110dab857a805a0"
 
   # Match this tap's Linux support; upstream also publishes Linux ARM64.
   on_linux do
