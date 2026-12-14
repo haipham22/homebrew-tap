@@ -1,10 +1,10 @@
 cask "orca" do
   arch arm: "-arm64", intel: "-x64"
 
-  version "1.4.295"
-  sha256 arm:          "b944d4a55afed5a105a7b93d649652407172a5ee12fef0a19a8d5d87b2ed48a9",
-         intel:        "60609015476a6f23d79b19c81c98a89d9228d325540b5eb4dbcb10d149c24ed4",
-         x86_64_linux: "9efae87d29d637f9bd73402bd014f1d2d69a183659a18aafc5fa7601988903dc"
+  version "1.4.310"
+  sha256 arm:          "184f2f55fc23010a14b9d767eb56b8a5714a313adc0dc70bba48c2ec9984a250",
+         intel:        "fb6d58df30801b4238fa8aada169f0808ef2de572088c8423819f4f47d0937c7",
+         x86_64_linux: "4bc84dc0a01143351d60af0409d3e4add540b364ff90f341c1ec213980ce986f"
 
   # No linux-arm build upstream; declare it so brew bump stops probing that arch.
   on_linux do
