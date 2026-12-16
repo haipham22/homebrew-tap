@@ -51,13 +51,15 @@ cask "saint" do
         # Extract only the icon from the AppImage; unsquashfs is optional, the
         # menu entry falls back to a generic icon without it. The last "hsqs"
         # magic wins: the ELF runtime contains a stray one before the real
-        # squashfs superblock.
+        # squashfs superblock. Icons sit at the squashfs root since the
+        # Saint-Hyper-Agent rename, so glob for them instead of hardcoding.
         if command -v unsquashfs >/dev/null 2>&1; then
           offset="$(grep -abo hsqs "$appimage" | tail -n1 | cut -d: -f1)"
           if unsquashfs -o "$offset" -f -d "{{staged_path}}/icon" "$appimage" \
-               "usr/share/icons/hicolor/1024x1024/apps/saint.png" >/dev/null 2>&1; then
-            cp "{{staged_path}}/icon/usr/share/icons/hicolor/1024x1024/apps/saint.png" \
-               "{{staged_path}}/saint.png"
+               "*.png" >/dev/null 2>&1; then
+            icon="$(find "{{staged_path}}/icon" -maxdepth 2 -type f -name "*.png" \
+                     | sort | tail -n1)"
+            [ -n "$icon" ] && cp "$icon" "{{staged_path}}/saint.png"
             rm -rf "{{staged_path}}/icon"
           fi
         fi
