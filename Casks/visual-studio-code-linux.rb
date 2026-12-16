@@ -1,8 +1,8 @@
 cask "visual-studio-code-linux" do
   os linux: "linux"
 
-  version "1.145.0"
-  sha256 "d44510383961b089f7b7ce848ebcd38a740f8591bb8b60f8153a210e45d8848c"
+  version "1.151.0"
+  sha256 "ce460d23c1e556c9f14030c19fbd056ca0224f1028c05b8833fcd9933472eac2"
 
   url "https://update.code.visualstudio.com/#{version}/linux-x64/stable"
   name "Microsoft Visual Studio Code"
