@@ -1,8 +1,8 @@
 cask "antigravity-ide-linux" do
   os linux: "linux"
 
-  version "2.6.0,5526304964083712"
-  sha256 "b060a7c7679103b2b619752f8ee7a3088dd241a7d207d4311974b56ea6f94356"
+  version "2.10.0,5643617398816768"
+  sha256 "f95d60362a342e7a19186825b4dde57d5031eb9d1c820519a967ed2fc824d09d"
 
   url "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/#{version.csv.first}-#{version.csv.second}/linux-x64/Antigravity%20IDE.tar.gz"
   name "Google Antigravity IDE"
