@@ -14,7 +14,7 @@ cask "saint" do
   if OS.mac?
     depends_on macos: :ventura
     url "https://github.com/Locotine/saint-hyper-agent/releases/download/v#{version}/Saint-Hyper-Agent_#{version}#{arch}.dmg"
-    app "Saint Hyper-Agent.app"
+    app "Saint Hyper Agent.app"
     zap trash: [
       "~/Library/Application Support/Saint",
       "~/Library/Caches/Saint",
