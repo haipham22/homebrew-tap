@@ -1,10 +1,10 @@
 cask "saint" do
-  arch arm: "-arm64", intel: "-x64"
+  arch arm: "_aarch64", intel: "_x64"
 
-  version "1.1.14"
-  sha256 arm:          "56a2c7f6bef54ffb2e2019e8d34367822ce4dad40a4e0f0d740622ff9cc2b213",
-         intel:        "dbcebbb69e91feb15a61c1f29030e9c1d2589a38b46f203935d925b975457a7b",
-         x86_64_linux: "6fe13eaafa950ea2faf666c14bc57388f16258ec73f94af4337d4cfb5a6cdf6e"
+  version "1.5.8"
+  sha256 arm:          "7b9e45b8e76cd0e4d7d54d934d343555e6aa0452a4dcafaf05483e560ef7b025",
+         intel:        "1d6c382cbe6def514bc079bf60633fa282715b4e9338b2e30d791adb75011729",
+         x86_64_linux: "b803470e64013e96f4223583ef11696f43ac47eb4ca26cbfe8a17f5c99a143d6"
 
   # No linux-arm build upstream; declare it so brew bump stops probing that arch.
   on_linux do
@@ -13,8 +13,8 @@ cask "saint" do
 
   if OS.mac?
     depends_on macos: :ventura
-    url "https://github.com/Locotine/saint-hyper-agent/releases/download/v#{version}/Saint-#{version}#{arch}.dmg"
-    app "Saint.app"
+    url "https://github.com/Locotine/saint-hyper-agent/releases/download/v#{version}/Saint-Hyper-Agent_#{version}#{arch}.dmg"
+    app "Saint Hyper-Agent.app"
     zap trash: [
       "~/Library/Application Support/Saint",
       "~/Library/Caches/Saint",
@@ -23,7 +23,7 @@ cask "saint" do
     ]
   else
     os linux: "linux"
-    url "https://github.com/Locotine/saint-hyper-agent/releases/download/v#{version}/Saint-#{version}-x86_64.AppImage"
+    url "https://github.com/Locotine/saint-hyper-agent/releases/download/v#{version}/Saint-Hyper-Agent_#{version}_amd64.AppImage"
     binary "saint"
     artifact "saint.png",
              target: "#{Dir.home}/.local/share/icons/hicolor/1024x1024/apps/saint.png"
