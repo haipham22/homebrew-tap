@@ -1,8 +1,8 @@
 cask "fmess" do
   os linux: "linux"
 
-  version "0.1.33"
-  sha256 "2205f4c02e6ed21fdd961001e6f271a38378387d46ceb630252b4f8970ca6ec8"
+  version "0.1.39"
+  sha256 "03ff94f3a88f08210d9ff9c954420a4da55f504fe379b0715c376dc14c10d7c1"
 
   url "https://github.com/toanbku/fmess/releases/download/v#{version}/fMess_#{version}_amd64.AppImage"
   name "fMess"
