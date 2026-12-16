@@ -40,9 +40,9 @@ case "$cask" in
   saint)
     repository="Locotine/saint-hyper-agent"
     tag="v${latest}"
-    mac_arm_asset="Saint-${latest}-arm64.dmg"
-    mac_intel_asset="Saint-${latest}-x64.dmg"
-    linux_asset="Saint-${latest}-x86_64.AppImage"
+    mac_arm_asset="Saint-Hyper-Agent_${latest}_aarch64.dmg"
+    mac_intel_asset="Saint-Hyper-Agent_${latest}_x64.dmg"
+    linux_asset="Saint-Hyper-Agent_${latest}_amd64.AppImage"
     ;;
   orca)
     repository="stablyai/orca"

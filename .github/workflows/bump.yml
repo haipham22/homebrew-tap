@@ -122,8 +122,11 @@ jobs:
             main_ver="$(gh api "repos/$REPO/contents/Casks/${cask}.rb" --jq '.content' 2>/dev/null \
               | base64 -d | sed -n 's/^[[:space:]]*version "\(.*\)"$/\1/p' | head -1)"
 
+            live_ver="$(brew livecheck --cask "haipham22/tap/$cask" --json 2>/dev/null \
+              | jq -r '.[0].version.latest // empty' || true)"
+
             # Compare on the base version (build ids after "," vary between PRs)
-            newest="$(printf '%s\n' "$main_ver" "$(cut -f1 <<<"$prs" | sort -u)" \
+            newest="$(printf '%s\n' "$main_ver" "$live_ver" "$(cut -f1 <<<"$prs" | sort -u)" \
               | sed 's/,.*//' | sort -V | tail -1)"
 
             while IFS=$'\t' read -r ver number; do
