@@ -48,11 +48,11 @@ cask "teams-for-linux" do
     # on launch. No-op on SteamOS. Requires sudo at install time.
     if_path_exists "{{staged_path}}/teams-for-linux-{{version}}/chrome-sandbox" do
       set_ownership "{{staged_path}}/teams-for-linux-{{version}}/chrome-sandbox", user: "root", group: "root"
-      # set_permissions never elevates (sudo: false) and fails once the file is
-      # root-owned; chmod via sudo instead.
-      system_command "/usr/bin/chmod",
-                     args: ["4755", "#{staged_path}/teams-for-linux-#{version}/chrome-sandbox"],
-                     sudo: true
+      # set_permissions never elevates; once set_ownership hands the file to
+      # root the plain chmod fails. chmod via sudo instead.
+      run "/usr/bin/chmod",
+          args: ["4755", "{{staged_path}}/teams-for-linux-{{version}}/chrome-sandbox"],
+          sudo: true
     end
   end
 
