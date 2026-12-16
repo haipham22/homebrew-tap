@@ -103,7 +103,11 @@ cask "antigravity-linux" do
     # allows userns, so this is a no-op there. Requires sudo at install time.
     if_path_exists "{{staged_path}}/Antigravity-x64/chrome-sandbox" do
       set_ownership "{{staged_path}}/Antigravity-x64/chrome-sandbox", user: "root", group: "root"
-      set_permissions "{{staged_path}}/Antigravity-x64/chrome-sandbox", "4755", recursive: false
+      # set_permissions never elevates (sudo: false) and fails once the file is
+      # root-owned; chmod via sudo instead.
+      system_command "/usr/bin/chmod",
+                     args: ["4755", "#{staged_path}/Antigravity-x64/chrome-sandbox"],
+                     sudo: true
     end
   end
 

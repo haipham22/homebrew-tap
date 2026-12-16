@@ -99,11 +99,17 @@ cask "antigravity-ide-linux" do
     # with mode 4755 or it aborts on launch. No-op on SteamOS.
     if_path_exists "{{staged_path}}/Antigravity IDE/chrome-sandbox" do
       set_ownership "{{staged_path}}/Antigravity IDE/chrome-sandbox", user: "root", group: "root"
-      set_permissions "{{staged_path}}/Antigravity IDE/chrome-sandbox", "4755", recursive: false
+      # set_permissions never elevates (sudo: false) and fails once the file is
+      # root-owned; chmod via sudo instead.
+      system_command "/usr/bin/chmod",
+                     args: ["4755", "#{staged_path}/Antigravity IDE/chrome-sandbox"],
+                     sudo: true
     end
     if_path_exists "{{staged_path}}/Antigravity IDE/bin/chrome-sandbox" do
       set_ownership "{{staged_path}}/Antigravity IDE/bin/chrome-sandbox", user: "root", group: "root"
-      set_permissions "{{staged_path}}/Antigravity IDE/bin/chrome-sandbox", "4755", recursive: false
+      system_command "/usr/bin/chmod",
+                     args: ["4755", "#{staged_path}/Antigravity IDE/bin/chrome-sandbox"],
+                     sudo: true
     end
   end
 
