@@ -1,6 +1,6 @@
 cask "jetbrains-toolbox-linux" do
-  version "3.9.1.89198"
-  sha256 "43add3c33c9b86ee560adc8579261e8e26465a101b281720937c6d1d4967b3e4"
+  version "3.10.1.90348"
+  sha256 "dfeb91f2ac63c2aa660fc0cf8d6a815006a978b3ad2ea43473f5a89ce0d6f734"
 
   url "https://download.jetbrains.com/toolbox/jetbrains-toolbox-#{version}.tar.gz"
   name "JetBrains Toolbox"
