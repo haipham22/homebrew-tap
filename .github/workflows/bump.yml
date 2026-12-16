@@ -96,6 +96,47 @@ jobs:
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     steps:
+      - name: Close superseded bump PRs
+        env:
+          GH_TOKEN: ${{ secrets.AUTOBUMP_PAT || secrets.GITHUB_TOKEN }}
+        run: |
+          REPO="${{ github.repository }}"
+          rows="${RUNNER_TEMP}/bump-prs.tsv"
+          gh pr list --repo "$REPO" --state open --json number,title,headRefName \
+            --jq '.[] | select(.headRefName | startswith("bump-")) | [.number, .title] | @tsv' > "$rows"
+
+          [[ -s "$rows" ]] || exit 0
+
+          # PR titles look like "<cask> <version>"; collect distinct casks
+          casks="$(while IFS=$'\t' read -r _ title; do
+            cask="${title% *}"
+            [[ -n "$cask" && "$cask" != "$title" ]] && printf '%s\n' "$cask"
+          done < "$rows" | sort -u)"
+
+          for cask in $casks; do
+            prs="$(while IFS=$'\t' read -r number title; do
+              [[ "${title% *}" == "$cask" ]] || continue
+              printf '%s\t%s\n' "${title##* }" "$number"
+            done < "$rows")"
+
+            main_ver="$(gh api "repos/$REPO/contents/Casks/${cask}.rb" --jq '.content' 2>/dev/null \
+              | base64 -d | sed -n 's/^[[:space:]]*version "\(.*\)"$/\1/p' | head -1)"
+
+            # Compare on the base version (build ids after "," vary between PRs)
+            newest="$(printf '%s\n' "$main_ver" "$(cut -f1 <<<"$prs" | sort -u)" \
+              | sed 's/,.*//' | sort -V | tail -1)"
+
+            while IFS=$'\t' read -r ver number; do
+              [[ -n "$number" ]] || continue
+              if [[ "${ver%%,*}" != "$newest" ]]; then
+                echo "Closing #$number ($cask $ver): superseded by $newest"
+                gh pr close "$number" --repo "$REPO" \
+                  --comment "Superseded: newer version \`$newest\` is open or already merged." \
+                  --delete-branch || true
+              fi
+            done <<<"$prs"
+          done
+
       - name: Merge bump PRs after checks
         env:
           GH_TOKEN: ${{ secrets.AUTOBUMP_PAT || secrets.GITHUB_TOKEN }}
