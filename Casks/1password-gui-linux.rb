@@ -1,8 +1,8 @@
 cask "1password-gui-linux" do
   os linux: "linux"
 
-  version "8.12.44"
-  sha256 "de23d2601971eb3bd125787b963ce00e67d28907e826ddd12f77c98785140785"
+  version "8.12.50"
+  sha256 "d39d87831d254da417a82d490721df63ce6e61609c2cc56c99ca8c9eb714626f"
 
   arch_suffix = "x64"
 
@@ -24,7 +24,7 @@ cask "1password-gui-linux" do
   binary "1password-#{version}.#{arch_suffix}/1Password-BrowserSupport", target: "1Password-BrowserSupport"
   binary "1password-#{version}.#{arch_suffix}/1Password-Crash-Handler", target: "1Password-Crash-Handler"
   binary "1password-#{version}.#{arch_suffix}/1Password-LastPass-Exporter", target: "1Password-LastPass-Exporter"
-  artifact "1password-#{version}.#{arch_suffix}/resources/1password.desktop",
+  artifact "1password-#{version}.#{arch_suffix}/resources/com.onepassword.OnePassword.desktop",
            target: "#{Dir.home}/.local/share/applications/1password.desktop"
   artifact "1password-#{version}.#{arch_suffix}/resources/icons/hicolor/256x256/apps/1password.png",
            target: "#{Dir.home}/.local/share/icons/1password.png"
@@ -34,7 +34,7 @@ cask "1password-gui-linux" do
            target: "#{HOMEBREW_PREFIX}/etc/1password/custom_allowed_browsers"
 
   preflight_steps do
-    inreplace "{{staged_path}}/1password-{{version}}.x64/resources/1password.desktop",
+    inreplace "{{staged_path}}/1password-{{version}}.x64/resources/com.onepassword.OnePassword.desktop",
               "Exec=/opt/1Password/1password", "Exec={{HOMEBREW_PREFIX}}/bin/1password"
 
     # set up flatpak browser support
