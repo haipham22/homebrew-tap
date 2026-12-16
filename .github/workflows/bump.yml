@@ -110,6 +110,11 @@ jobs:
             branch="${row#*$'\t'}"
             echo "Waiting for #$number ($branch)"
             if ! gh pr checks "$number" --repo "${{ github.repository }}" --watch --interval 30 --fail-fast; then
+              no_checks="$(gh pr view "$number" --repo "${{ github.repository }}" --json statusCheckRollup --jq 'if .statusCheckRollup == null then 0 else (.statusCheckRollup | length) end')"
+              if [[ "$no_checks" -eq 0 ]]; then
+                echo "::warning::#$number has no checks (runs not triggered); skipping merge"
+                continue
+              fi
               echo "::error::checks failed for #$number"
               failed=1
               continue
