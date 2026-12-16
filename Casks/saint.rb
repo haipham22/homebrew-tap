@@ -1,10 +1,10 @@
 cask "saint" do
   arch arm: "_aarch64", intel: "_x64"
 
-  version "1.5.8"
-  sha256 arm:          "7b9e45b8e76cd0e4d7d54d934d343555e6aa0452a4dcafaf05483e560ef7b025",
-         intel:        "1d6c382cbe6def514bc079bf60633fa282715b4e9338b2e30d791adb75011729",
-         x86_64_linux: "b803470e64013e96f4223583ef11696f43ac47eb4ca26cbfe8a17f5c99a143d6"
+  version "1.5.10"
+  sha256 arm:          "6d56de86c949a97e5cbbf89aa3a7e6699939a7f788d6b9e0c2be356e81db56c7",
+         intel:        "e5921b31bfee3db98ec935e964a74b72e3e4586506d481be4cf904dac1c65fa6",
+         x86_64_linux: "8d31e6b4e5b9e8a04f363a16a6684081e22a70eea052c570476af7493e1c89fb"
 
   # No linux-arm build upstream; declare it so brew bump stops probing that arch.
   on_linux do
