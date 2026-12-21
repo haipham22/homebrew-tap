@@ -1,8 +1,8 @@
 cask "teams-for-linux" do
   os linux: "linux"
 
-  version "2.35.0"
-  sha256 "4d61a58cc5d437dddd5cd201835f466e043936d47c2ddeadd149a54d3ae2d7c3"
+  version "2.35.1"
+  sha256 "d9887681b53f7f8bc40a83ab2e2a73aa9d56bffa7c143de89a3ce7581e38cc0d"
 
   url "https://github.com/IsmaelMartinez/teams-for-linux/releases/download/v#{version}/teams-for-linux-#{version}.tar.gz"
   name "Teams for Linux"
